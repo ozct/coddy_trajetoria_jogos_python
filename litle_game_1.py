@@ -7,7 +7,6 @@ pg.display.set_caption("Catch the blocks")
 clock = pg.time.Clock()
 
 basket = pg.Rect(775, 700, 100, 20)
-# block = pg.Rect(220, 0, 20, 20)
 x, y = random.randint(10, 1540), 10
 
 running = True
@@ -21,9 +20,16 @@ while running:
         basket.x -=3
     if keys[pg.K_RIGHT]:
         basket.x += 3
+
+    if keys[pg.K_SPACE]:
+        if keys[pg.K_LEFT]:
+            basket.x -= 3
+        elif keys[pg.K_RIGHT]:
+            basket.x += 3
     basket.clamp_ip(screen.get_rect())
-    # block.y += 3
     y += 3
+    if y > 460:
+        x, y = random.randint(10, 1540), 10
 
     y = max(0, min(y, (480 - 20)))
 
