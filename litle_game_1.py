@@ -2,11 +2,13 @@ import pygame as pg
 import random
 
 pg.init()
-screen = pg.display.set_mode((1550, 770))
+screen = pg.display.set_mode((1550, 480))
 pg.display.set_caption("Catch the blocks")
 clock = pg.time.Clock()
 
 basket = pg.Rect(775, 700, 100, 20)
+# block = pg.Rect(220, 0, 20, 20)
+x, y = random.randint(10, 1540), 10
 
 running = True
 while running:
@@ -20,9 +22,14 @@ while running:
     if keys[pg.K_RIGHT]:
         basket.x += 3
     basket.clamp_ip(screen.get_rect())
+    # block.y += 3
+    y += 3
+
+    y = max(0, min(y, (480 - 20)))
 
     screen.fill((30, 30, 46))
     pg.draw.rect(screen, (80, 160, 255), basket, border_radius=2)
+    pg.draw.circle(screen, (235, 80, 80), (x, y), 20)
 
     pg.display.flip()
     clock.tick(60)
