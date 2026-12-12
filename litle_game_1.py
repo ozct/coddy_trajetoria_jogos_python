@@ -16,13 +16,19 @@ basket = pg.Rect(775, 700, 100, 20)
 x, y = random.randint(10, 1540), 10
 block = pg.geometry.Circle(x, y, 20)
 
+paused = False
+
 running = True
 while running:
     for event in pg.event.get():
         if event.type == pg.QUIT:
             running = False
 
-    if lives > 0 and score < 10:
+        elif event.type == pg.KEYDOWN:
+            if event.key == pg.K_p:
+                paused = not paused
+
+    if lives > 0 and score < 10 and not paused:
 
         keys = pg.key.get_pressed()
         if keys[pg.K_LEFT]:
@@ -53,22 +59,26 @@ while running:
             block.x, block.y = random.randint(10, 1540), 10
             score += 1
 
-        screen.fill((30, 30, 46))
-        pg.draw.rect(screen, (80, 160, 255), basket, border_radius=2)
-        pg.draw.circle(screen, (235, 80, 80), block.center, 20)
+    screen.fill((30, 30, 46))
+    pg.draw.rect(screen, (80, 160, 255), basket, border_radius=2)
+    pg.draw.circle(screen, (235, 80, 80), block.center, 20)
 
-        score_text = font.render(f"Score: {score}", True, (240, 240, 240))
-        screen.blit(score_text, (10, 10))
+    score_text = font.render(f"Score: {score}", True, (240, 240, 240))
+    screen.blit(score_text, (10, 10))
 
-        lives_text = font.render(f"Lives: {lives}", True, (240, 240, 240))
-        screen.blit(lives_text, (10, 40))
+    lives_text = font.render(f"Lives: {lives}", True, (240, 240, 240))
+    screen.blit(lives_text, (10, 40))
 
-        if lives == 0:
-            text_over = font.render("Game Over!", True, (240, 240, 240))
-            screen.blit(text_over, (700, 200))
-        elif score == 10:
-            text_win = font.render("You Win!", True, (240, 240, 240))
-            screen.blit(text_win, (700, 200))
+    if lives == 0:
+        text_over = font.render("Game Over!", True, (240, 240, 240))
+        screen.blit(text_over, (700, 200))
+    elif score == 10:
+        text_win = font.render("You Win!", True, (240, 240, 240))
+        screen.blit(text_win, (700, 200))
+
+    elif paused:
+        text_paused = font.render("Paused", True, (240, 240, 240))
+        screen.blit(text_paused, (10, 70))
 
     pg.display.flip()
     clock.tick(60)
