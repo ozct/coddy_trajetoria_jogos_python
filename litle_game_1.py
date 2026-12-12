@@ -1,4 +1,5 @@
 import pygame as pg
+from pygame import geometry
 import random
 
 pg.init()
@@ -6,8 +7,14 @@ screen = pg.display.set_mode((1550, 480))
 pg.display.set_caption("Catch the blocks")
 clock = pg.time.Clock()
 
+font = pg.font.Font(None, 32)
+score = 0
+lives = 3
+
 basket = pg.Rect(775, 700, 100, 20)
+# block = [random.randint(10, 1540), 10]
 x, y = random.randint(10, 1540), 10
+block = pg.geometry.Circle(x, y, 20)
 
 running = True
 while running:
@@ -27,15 +34,32 @@ while running:
         elif keys[pg.K_RIGHT]:
             basket.x += 3
     basket.clamp_ip(screen.get_rect())
-    y += 3
-    if y > 460:
-        x, y = random.randint(10, 1540), 10
+    block.y += 3
+    if block.y > 470:
+        block.x = random.randint(10, 1540)
+        block.y = 10
+        lives -= 1
+    # block[1] += 3
+    # if block[1] > 460:
+    #     block[0], block[1] = random.randint(10, 1540), 10
 
-    y = max(0, min(y, (480 - 20)))
+    # block[1] = max(0, min(block[1], (480 - 10)))
+    block.y = max(0, min(block.y, (480 - 10)))
+
+    if block.colliderect(basket):
+        # block[0], block[1] = random.randint(10, 1540), 10
+        block.x, block.y = random.randint(10, 1540), 10
+        score += 1
 
     screen.fill((30, 30, 46))
     pg.draw.rect(screen, (80, 160, 255), basket, border_radius=2)
-    pg.draw.circle(screen, (235, 80, 80), (x, y), 20)
+    pg.draw.circle(screen, (235, 80, 80), block.center, 20)
+
+    score_text = font.render(f"Score: {score}", True, (240, 240, 240))
+    screen.blit(score_text, (10, 10))
+
+    lives_text = font.render(f"Lives: {lives}", True, (240, 240, 240))
+    screen.blit(lives_text, (10, 40))
 
     pg.display.flip()
     clock.tick(60)
