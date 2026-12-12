@@ -11,6 +11,10 @@ font = pg.font.Font(None, 32)
 score = 0
 lives = 3
 
+SPEED_UP = pg.USEREVENT + 1
+fall_speed = 3
+pg.time.set_timer(SPEED_UP, 10000)
+
 basket = pg.Rect(775, 700, 100, 20)
 # block = [random.randint(10, 1540), 10]
 x, y = random.randint(10, 1540), 10
@@ -28,6 +32,16 @@ while running:
             if event.key == pg.K_p:
                 paused = not paused
 
+            if event.key == pg.K_r and (lives == 0 or score == 10):
+                score = 0
+                lives = 3
+                fall_speed = 3
+                basket.x = 775
+                block.x, block.y = random.randint(10, 470), -10
+
+        elif event.type == SPEED_UP:
+            fall_speed += 1
+
     if lives > 0 and score < 10 and not paused:
 
         keys = pg.key.get_pressed()
@@ -42,7 +56,9 @@ while running:
             elif keys[pg.K_RIGHT]:
                 basket.x += 3
         basket.clamp_ip(screen.get_rect())
-        block.y += 3
+        # block.y += 3
+        block.y += fall_speed
+
         if block.y > 470:
             block.x = random.randint(10, 1540)
             block.y = 10
@@ -72,9 +88,16 @@ while running:
     if lives == 0:
         text_over = font.render("Game Over!", True, (240, 240, 240))
         screen.blit(text_over, (700, 200))
+
+        text_reinicio = font.render("Press R to restart", True, (240, 240, 240))
+        screen.blit(text_reinicio, (700, 250))
+
     elif score == 10:
         text_win = font.render("You Win!", True, (240, 240, 240))
         screen.blit(text_win, (700, 200))
+
+        text_reinicio = font.render("Press R to restart", True, (240, 240, 240))
+        screen.blit(text_reinicio, (700, 250))
 
     elif paused:
         text_paused = font.render("Paused", True, (240, 240, 240))
